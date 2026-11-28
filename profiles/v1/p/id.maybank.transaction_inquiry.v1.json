@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "id.maybank.transaction_inquiry",
+  "version": 1,
+  "minEngine": 4,
+  "bank": "PT Bank Maybank Indonesia Tbk",
+  "displayName": { "id": "Maybank", "en": "Maybank" },
+  "layoutName": { "id": "Transaction Inquiry", "en": "Transaction Inquiry" },
+  "group": "private",
+  "detect": {
+    "all": ["Transaction Inquiry", "Account No/Name :", "Eff Date/Time", "Tran Code/Desc"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "top",
+  "band": 12.5,
+  "table": {
+    "start": "^No\\. Posting",
+    "end": []
+  },
+  "columns": {
+    "date": { "x": [50, 115], "format": "dd-MMM-yyyy" },
+    "desc": { "x": [300, 590] },
+    "debit": { "x": [590, 660] },
+    "credit": { "x": [660, 740] },
+    "balance": { "x": [740, 830] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^Account No/Name\\s*:\\s*(\\d+)/" },
+    "accountOwner": { "regex": "^Account No/Name\\s*:\\s*\\d+/(.+?)\\s*\\([A-Z]{3}\\)" },
+    "currency": { "regex": "^Account No/Name\\s*:.*\\(([A-Z]{3})\\)" },
+    "periodStart": { "regex": "^Period\\s*:\\s*(\\d{2}-\\w{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "periodEnd": { "regex": "^Period\\s*:\\s*\\d{2}-\\w{3}-\\d{4}\\s*-\\s*(\\d{2}-\\w{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "openingBalance": { "regex": "^Opening Balance\\s*:\\s*(-?[\\d,.]+)" },
+    "totalDebit": { "regex": "^Total Debit\\s*:\\s*([\\d,.]+)" },
+    "totalCredit": { "regex": "^Total Credit\\s*:\\s*([\\d,.]+)" },
+    "closingBalance": { "regex": "^Closing Balance\\s*:\\s*(-?[\\d,.]+)" }
+  },
+  "fixtures": ["maybank-transaction-inquiry-001"]
+}

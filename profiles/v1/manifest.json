@@ -56,9 +56,16 @@
       "path" : "p/id.mandiri.mcm_statement.v1.json",
       "sha256" : "226c6aaa6058b916cd9ec0faaecbcf74cd656f78afc3c3d543298b1e82539d24",
       "version" : 1
+    },
+    {
+      "id" : "id.maybank.transaction_inquiry",
+      "minEngine" : 4,
+      "path" : "p/id.maybank.transaction_inquiry.v1.json",
+      "sha256" : "8a5621ba3419160e0f516182989bd375401b8950aff1143143e5f40ce8b31d2a",
+      "version" : 1
     }
   ],
-  "published" : "2026-11-28T23:27:07Z",
+  "published" : "2026-11-28T23:41:58Z",
   "schema" : 1,
-  "sequence" : 9
+  "sequence" : 10
 }
