@@ -9,6 +9,13 @@
       "version" : 2
     },
     {
+      "id" : "id.bsi.mutasi_rekening",
+      "minEngine" : 6,
+      "path" : "p/id.bsi.mutasi_rekening.v1.json",
+      "sha256" : "d4827d3fb6e4012e822bc81f18cbdca907ab6653b11ec628aebeccd81b4fb704",
+      "version" : 1
+    },
+    {
       "id" : "id.btn.transaction_history",
       "minEngine" : 5,
       "path" : "p/id.btn.transaction_history.v1.json",
@@ -30,7 +37,7 @@
       "version" : 1
     }
   ],
-  "published" : "2026-11-28T11:34:33Z",
+  "published" : "2026-11-28T12:21:41Z",
   "schema" : 1,
-  "sequence" : 5
+  "sequence" : 6
 }

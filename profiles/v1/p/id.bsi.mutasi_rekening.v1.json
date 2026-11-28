@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "id.bsi.mutasi_rekening",
+  "version": 1,
+  "minEngine": 6,
+  "bank": "PT Bank Syariah Indonesia Tbk",
+  "displayName": { "id": "BSI", "en": "BSI" },
+  "layoutName": { "id": "Mutasi Rekening", "en": "Account Mutation" },
+  "group": "sharia",
+  "detect": {
+    "all": ["Mutasi Rekening", "Total Kredit (Dalam Periode)", "Saldo riil awal per"],
+    "any": ["BSI", "Bank Syariah Indonesia"]
+  },
+  "numberStyle": "en",
+  "lines": "baseline",
+  "rowAlign": "top",
+  "lead": 10,
+  "band": 8,
+  "table": {
+    "start": "^No No\\.Referensi Nama Pengirim",
+    "end": [],
+    "continues": true
+  },
+  "columns": {
+    "date": { "x": [85, 155], "format": "dd-MM-yyyy" },
+    "desc": { "x": [668, 775] },
+    "debit": { "x": [775, 880] },
+    "credit": { "x": [880, 985] },
+    "balance": { "x": [985, 1090] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^REKENING\\s*:\\s*[A-Z]{3}\\s*(\\d+)" },
+    "currency": { "regex": "^REKENING\\s*:\\s*([A-Z]{3})" },
+    "periodStart": { "regex": "^Periode\\s*:\\s*(\\d{2}/\\d{2}/\\d{4})", "format": "dd/MM/yyyy" },
+    "periodEnd": { "regex": "^Periode\\s*:\\s*\\d{2}/\\d{2}/\\d{4}\\s*s/d\\s*(\\d{2}/\\d{2}/\\d{4})", "format": "dd/MM/yyyy" },
+    "totalDebit": { "regex": "^Total Debet \\(Dalam Periode\\)\\s*:\\s*([\\d,.]+)" },
+    "totalCredit": { "regex": "^Total Kredit \\(Dalam Periode\\)\\s*:\\s*([\\d,.]+)" },
+    "openingBalance": { "regex": "^Saldo riil \\w+ per \\d{2}/\\d{2}/\\d{4}\\s*:\\s*([\\d,.]+)" },
+    "closingBalance": { "regex": "^Saldo riil \\w+ per \\d{2}/\\d{2}/\\d{4}\\s*:\\s*[\\d,.]+\\n^Saldo riil \\w+ per \\d{2}/\\d{2}/\\d{4}\\s*:\\s*([\\d,.]+)" }
+  },
+  "fixtures": ["bsi-mutasi-rekening-001"]
+}
