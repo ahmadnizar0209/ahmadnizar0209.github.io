@@ -23,6 +23,13 @@
       "version" : 1
     },
     {
+      "id" : "id.danamon.transaction_inquiry",
+      "minEngine" : 4,
+      "path" : "p/id.danamon.transaction_inquiry.v1.json",
+      "sha256" : "3aa75cbff0ed8e8ce16252f7483e7b450a40e0f828b04592e1413fcdda5a1cc4",
+      "version" : 1
+    },
+    {
       "id" : "id.mandiri.kopra_statement",
       "minEngine" : 4,
       "path" : "p/id.mandiri.kopra_statement.v1.json",
@@ -37,7 +44,7 @@
       "version" : 1
     }
   ],
-  "published" : "2026-11-28T12:21:41Z",
+  "published" : "2026-11-28T13:19:39Z",
   "schema" : 1,
-  "sequence" : 6
+  "sequence" : 7
 }

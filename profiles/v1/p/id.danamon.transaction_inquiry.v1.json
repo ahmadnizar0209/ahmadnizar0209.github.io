@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "id": "id.danamon.transaction_inquiry",
+  "version": 1,
+  "minEngine": 4,
+  "bank": "PT Bank Danamon Indonesia Tbk",
+  "displayName": { "id": "Danamon", "en": "Danamon" },
+  "layoutName": { "id": "Transaction Inquiry Report", "en": "Transaction Inquiry Report" },
+  "group": "private",
+  "detect": {
+    "all": ["Transaction Inquiry Report", "Posting Date Value Date", "Opening Balance :"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "middle",
+  "table": {
+    "start": "^Posting Date Value Date",
+    "end": ["^Total -?[\\d,.]+ -?[\\d,.]+ -?[\\d,.]+$"]
+  },
+  "columns": {
+    "date": { "x": [20, 70], "format": "dd MMM yyyy" },
+    "desc": { "x": [375, 600] },
+    "debit": { "x": [600, 700] },
+    "credit": { "x": [700, 840] },
+    "balance": { "x": [840, 990] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^Account Number\\s*:\\s*(\\d+)" },
+    "accountOwner": { "regex": "^Name\\s*:\\s*(.+?)\\s+Print Date" },
+    "currency": { "regex": "^Currency\\s*:\\s*([A-Z]{3})" },
+    "periodStart": { "regex": "Period\\s*:\\s*([A-Za-z]+ \\d{2}, \\d{4})", "format": "MMMM dd, yyyy" },
+    "periodEnd": { "regex": "Period\\s*:\\s*[A-Za-z]+ \\d{2}, \\d{4}\\s*-\\s*([A-Za-z]+ \\d{2}, \\d{4})", "format": "MMMM dd, yyyy" },
+    "openingBalance": { "regex": "Opening Balance\\s*:\\s*(-?[\\d,.]+)" },
+    "totalDebit": { "regex": "^Total (-?[\\d,.]+) -?[\\d,.]+ -?[\\d,.]+$" },
+    "totalCredit": { "regex": "^Total -?[\\d,.]+ (-?[\\d,.]+) -?[\\d,.]+$" },
+    "closingBalance": { "regex": "^Total -?[\\d,.]+ -?[\\d,.]+ (-?[\\d,.]+)$" }
+  },
+  "fixtures": ["danamon-transaction-inquiry-001"]
+}
