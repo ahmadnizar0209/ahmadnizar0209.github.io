@@ -9,6 +9,13 @@
       "version" : 2
     },
     {
+      "id" : "id.btn.transaction_history",
+      "minEngine" : 5,
+      "path" : "p/id.btn.transaction_history.v1.json",
+      "sha256" : "e3896db8b1141454c7b9c4e2f4060f1ac53d87d6c8ec161870e803f4d515ea2a",
+      "version" : 1
+    },
+    {
       "id" : "id.mandiri.kopra_statement",
       "minEngine" : 4,
       "path" : "p/id.mandiri.kopra_statement.v1.json",
@@ -23,7 +30,7 @@
       "version" : 1
     }
   ],
-  "published" : "2026-11-28T11:02:29Z",
+  "published" : "2026-11-28T11:34:33Z",
   "schema" : 1,
-  "sequence" : 4
+  "sequence" : 5
 }

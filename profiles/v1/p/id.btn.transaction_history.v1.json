@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "id.btn.transaction_history",
+  "version": 1,
+  "minEngine": 5,
+  "bank": "PT Bank Tabungan Negara (Persero) Tbk",
+  "displayName": { "id": "BTN", "en": "BTN" },
+  "layoutName": { "id": "Transaction History", "en": "Transaction History" },
+  "group": "state",
+  "detect": {
+    "all": ["Transaction History", "No. Posting Date Posting Time Eff Date Eff Time Description Debit Credit Balance"],
+    "any": ["Account Organization Unit", "Total Transaction Credit"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "top",
+  "lead": 8,
+  "table": {
+    "start": "^No\\. Posting Date Posting Time",
+    "end": ["^Total [\\d,.]+ [\\d,.]+$"]
+  },
+  "columns": {
+    "date": { "x": [70, 110], "format": "dd/MM" },
+    "time": { "x": [120, 180] },
+    "desc": { "x": [285, 470] },
+    "debit": { "x": [470, 535] },
+    "credit": { "x": [535, 615] },
+    "balance": { "x": [615, 715] }
+  },
+  "header": {
+    "accountOwner": { "regex": "^Company\\s*:\\s*([^\\n]+)$" },
+    "accountNumber": { "regex": "^Account\\s*:\\s*(\\d+)" },
+    "periodStart": { "regex": "^Period\\s*:\\s*(\\d{2}-\\w{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "periodEnd": { "regex": "^Period\\s*:\\s*\\d{2}-\\w{3}-\\d{4}\\s*-\\s*(\\d{2}-\\w{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "currency": { "regex": "^Starting Balance\\s*:\\s*([A-Z]{3})" },
+    "openingBalance": { "regex": "^Starting Balance\\s*:\\s*[A-Z]{3}\\s*([\\d,.]+)" },
+    "closingBalance": { "regex": "^Ending Balance\\s*:\\s*[A-Z]{3}\\s*([\\d,.]+)" },
+    "countDebit": { "regex": "^Total Transaction Debit\\s*:\\s*(\\d+)" },
+    "countCredit": { "regex": "^Total Transaction Credit\\s*:\\s*(\\d+)" },
+    "totalDebit": { "regex": "^Total ([\\d,.]+) [\\d,.]+$" },
+    "totalCredit": { "regex": "^Total [\\d,.]+ ([\\d,.]+)$" }
+  },
+  "fixtures": ["btn-transaction-history-001"]
+}
