@@ -7,9 +7,16 @@
       "path" : "p/id.bca.mutasi_rekening.v2.json",
       "sha256" : "fe0e5f9829c0a39bbc714a728f3e75e50a58707f7d7171927717e76cb749dd32",
       "version" : 2
+    },
+    {
+      "id" : "id.mandiri.mcm_statement",
+      "minEngine" : 3,
+      "path" : "p/id.mandiri.mcm_statement.v1.json",
+      "sha256" : "226c6aaa6058b916cd9ec0faaecbcf74cd656f78afc3c3d543298b1e82539d24",
+      "version" : 1
     }
   ],
-  "published" : "2026-11-28T02:21:01Z",
+  "published" : "2026-11-28T08:08:12Z",
   "schema" : 1,
-  "sequence" : 2
+  "sequence" : 3
 }

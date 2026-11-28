@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "id.mandiri.mcm_statement",
+  "version": 1,
+  "minEngine": 3,
+  "bank": "PT Bank Mandiri (Persero) Tbk",
+  "displayName": { "id": "Mandiri", "en": "Mandiri" },
+  "layoutName": { "id": "Laporan Rekening Koran", "en": "Account Statement Report" },
+  "group": "state",
+  "detect": {
+    "all": ["Account Statement Report", "Posting Date Remark"],
+    "any": ["Opening Balance", "Total Amount Debited"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "centered",
+  "band": 10,
+  "table": {
+    "start": "^Posting Date Remark",
+    "end": ["^No of Debit", "^Total Amount Debited", "^Closing Balance"]
+  },
+  "columns": {
+    "date": { "x": [15, 100], "format": "dd/MM/yyyy" },
+    "desc": { "x": [100, 228] },
+    "debit": { "x": [290, 400] },
+    "credit": { "x": [400, 480] },
+    "balance": { "x": [480, 600] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^Account No\\s+(\\d+)" },
+    "accountOwner": { "regex": "^Account No\\s+\\d+\\s+[A-Z]{3}\\s+([^\\n]+)$" },
+    "currency": { "regex": "^Currency\\s+([A-Z]{3})" },
+    "periodStart": { "regex": "^Period\\s+(\\d{2} \\w{3} \\d{4})", "format": "dd MMM yyyy" },
+    "periodEnd": { "regex": "^Period\\s+\\d{2} \\w{3} \\d{4}\\s*-\\s*(\\d{2} \\w{3} \\d{4})", "format": "dd MMM yyyy" },
+    "openingBalance": { "regex": "^Opening Balance\\s+([\\d,.]+)" },
+    "closingBalance": { "regex": "^Closing Balance\\s+([\\d,.]+)" },
+    "totalDebit": { "regex": "^Total Amount Debited\\s+([\\d,.]+)" },
+    "totalCredit": { "regex": "^Total Amount Credited\\s+([\\d,.]+)" },
+    "countDebit": { "regex": "^No of Debit\\s+(\\d+)" },
+    "countCredit": { "regex": "^No of Credit\\s+(\\d+)" }
+  },
+  "fixtures": ["mandiri-001"]
+}
