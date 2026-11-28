@@ -9,6 +9,13 @@
       "version" : 2
     },
     {
+      "id" : "id.bjb.account_activity",
+      "minEngine" : 4,
+      "path" : "p/id.bjb.account_activity.v1.json",
+      "sha256" : "d2eb6c0b5cf27a751d24467a9f4e1a8b008a252b5a40507a6afc0fad047e3ae0",
+      "version" : 1
+    },
+    {
       "id" : "id.bsi.mutasi_rekening",
       "minEngine" : 6,
       "path" : "p/id.bsi.mutasi_rekening.v1.json",
@@ -44,7 +51,7 @@
       "version" : 1
     }
   ],
-  "published" : "2026-11-28T13:19:39Z",
+  "published" : "2026-11-28T23:10:52Z",
   "schema" : 1,
-  "sequence" : 7
+  "sequence" : 8
 }
