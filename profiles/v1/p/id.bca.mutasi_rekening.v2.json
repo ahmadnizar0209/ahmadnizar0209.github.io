@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "id": "id.bca.mutasi_rekening",
+  "version": 2,
+  "minEngine": 2,
+  "bank": "PT Bank Central Asia Tbk",
+  "displayName": {
+    "id": "BCA",
+    "en": "BCA"
+  },
+  "layoutName": {
+    "id": "Laporan Mutasi Rekening",
+    "en": "Account Mutation Report"
+  },
+  "group": "private",
+  "detect": {
+    "all": [
+      "TANGGAL KETERANGAN CBG MUTASI SALDO"
+    ],
+    "any": [
+      "BCA"
+    ]
+  },
+  "numberStyle": "en",
+  "rowAlign": "top",
+  "table": {
+    "start": "^TANGGAL\\s+KETERANGAN",
+    "end": [
+      "^SALDO AWAL\\s*:",
+      "^Bersambung"
+    ]
+  },
+  "ignore": [
+    "^\\d{2}/\\d{2}\\s+SALDO AWAL"
+  ],
+  "columns": {
+    "date": {
+      "x": [
+        35,
+        85
+      ],
+      "format": "dd/MM"
+    },
+    "desc": {
+      "x": [
+        85,
+        300
+      ]
+    },
+    "amount": {
+      "x": [
+        340,
+        444
+      ]
+    },
+    "flag": {
+      "x": [
+        444,
+        480
+      ],
+      "map": {
+        "DB": "debit",
+        "CR": "credit",
+        "": "credit"
+      }
+    },
+    "balance": {
+      "x": [
+        480,
+        590
+      ]
+    }
+  },
+  "header": {
+    "accountNumber": {
+      "regex": "NO\\. REKENING\\s*:\\s*(\\d+)"
+    },
+    "accountOwner": {
+      "regex": "^(.+?)\\s+NO\\. REKENING\\s*:"
+    },
+    "currency": {
+      "regex": "MATA UANG\\s*:\\s*(\\w{3})"
+    },
+    "periodStart": {
+      "regex": "PERIODE\\s*:\\s*([A-Za-z]+ \\d{4})",
+      "format": "MMMM yyyy"
+    },
+    "periodEnd": {
+      "regex": "PERIODE\\s*:\\s*([A-Za-z]+ \\d{4})",
+      "format": "MMMM yyyy"
+    },
+    "openingBalance": {
+      "regex": "SALDO AWAL\\s*:\\s*([\\d,.]+)"
+    },
+    "closingBalance": {
+      "regex": "SALDO AKHIR\\s*:\\s*([\\d,.]+)"
+    },
+    "totalCredit": {
+      "regex": "MUTASI CR\\s*:\\s*([\\d,.]+)"
+    },
+    "totalDebit": {
+      "regex": "MUTASI DB\\s*:\\s*([\\d,.]+)"
+    },
+    "countCredit": {
+      "regex": "MUTASI CR\\s*:\\s*[\\d,.]+\\s+(\\d+)"
+    },
+    "countDebit": {
+      "regex": "MUTASI DB\\s*:\\s*[\\d,.]+\\s+(\\d+)"
+    }
+  },
+  "fixtures": [
+    "bca-001"
+  ]
+}
