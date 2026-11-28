@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "id.mandiri.kopra_statement",
+  "version": 1,
+  "minEngine": 4,
+  "bank": "PT Bank Mandiri (Persero) Tbk",
+  "displayName": { "id": "Mandiri Kopra", "en": "Mandiri Kopra" },
+  "layoutName": { "id": "Account Statement", "en": "Account Statement" },
+  "group": "state",
+  "detect": {
+    "all": ["Account Statement Summary", "Posting Date Remark Reference No."],
+    "any": ["Kopra by Mandiri"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "middle",
+  "band": 10,
+  "table": {
+    "start": "^Posting Date Remark Reference No\\.",
+    "end": ["^For further questions"]
+  },
+  "columns": {
+    "date": { "x": [25, 100], "format": "dd MMM yyyy," },
+    "desc": { "x": [100, 236] },
+    "debit": { "x": [330, 400] },
+    "credit": { "x": [400, 490] },
+    "balance": { "x": [490, 600] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^Account No\\. Account Name Alias\\n(\\d+)" },
+    "accountOwner": { "regex": "^Account No\\. Account Name Alias\\n\\d+ ([^\\n]+)$" },
+    "currency": { "regex": "^Period Currency Branch\\n\\d{2} \\w{3} \\d{4} - \\d{2} \\w{3} \\d{4} ([A-Z]{3})" },
+    "periodStart": { "regex": "^Period Currency Branch\\n(\\d{2} \\w{3} \\d{4})", "format": "dd MMM yyyy" },
+    "periodEnd": { "regex": "^Period Currency Branch\\n\\d{2} \\w{3} \\d{4} - (\\d{2} \\w{3} \\d{4})", "format": "dd MMM yyyy" },
+    "openingBalance": { "regex": "^Opening Balance No\\. of Debit Total Amount Debited\\n([\\d,.]+)" },
+    "countDebit": { "regex": "^Opening Balance No\\. of Debit Total Amount Debited\\n[\\d,.]+ (\\d+)" },
+    "totalDebit": { "regex": "^Opening Balance No\\. of Debit Total Amount Debited\\n[\\d,.]+ \\d+ ([\\d,.]+)" },
+    "closingBalance": { "regex": "^Closing Balance No\\. of Credit Total Amount Credited\\n([\\d,.]+)" },
+    "countCredit": { "regex": "^Closing Balance No\\. of Credit Total Amount Credited\\n[\\d,.]+ (\\d+)" },
+    "totalCredit": { "regex": "^Closing Balance No\\. of Credit Total Amount Credited\\n[\\d,.]+ \\d+ ([\\d,.]+)" }
+  },
+  "fixtures": ["mandiri-kopra-001"]
+}
