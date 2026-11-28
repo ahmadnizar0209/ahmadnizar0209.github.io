@@ -2,6 +2,13 @@
   "minApp" : "1.0",
   "profiles" : [
     {
+      "id" : "id.bankdki.rekening_koran",
+      "minEngine" : 4,
+      "path" : "p/id.bankdki.rekening_koran.v1.json",
+      "sha256" : "68b7bd164d268b2e66d3d1d0d7e1bec35491402939ddeca85d96606585497b6d",
+      "version" : 1
+    },
+    {
       "id" : "id.bca.mutasi_rekening",
       "minEngine" : 2,
       "path" : "p/id.bca.mutasi_rekening.v2.json",
@@ -51,7 +58,7 @@
       "version" : 1
     }
   ],
-  "published" : "2026-11-28T23:10:52Z",
+  "published" : "2026-11-28T23:27:07Z",
   "schema" : 1,
-  "sequence" : 8
+  "sequence" : 9
 }

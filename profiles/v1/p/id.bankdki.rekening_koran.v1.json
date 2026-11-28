@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "id.bankdki.rekening_koran",
+  "version": 1,
+  "minEngine": 4,
+  "bank": "PT Bank DKI",
+  "displayName": { "id": "Bank DKI", "en": "Bank DKI" },
+  "layoutName": { "id": "Laporan Rekening Koran", "en": "Account Statement Report" },
+  "group": "bpd",
+  "detect": {
+    "all": ["Laporan Rekening Koran", "(Account Statement Report)", "Total Amount Credited", "Opening Balance", "WIB"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "top",
+  "table": {
+    "start": "^Posting Date",
+    "end": ["^No of Debit \\d+"]
+  },
+  "columns": {
+    "date": { "x": [20, 90], "format": "MMM dd, yyyy" },
+    "desc": { "x": [90, 205] },
+    "debit": { "x": [300, 370] },
+    "credit": { "x": [370, 460] },
+    "balance": { "x": [460, 585] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^Account No (\\d+)" },
+    "accountOwner": { "regex": "^Account No \\d+ [A-Z]{3} (.+)$" },
+    "currency": { "regex": "^Currency ([A-Z]{3})" },
+    "periodStart": { "regex": "^Period (\\d{2} \\w{3} \\d{4}) -", "format": "dd MMM yyyy" },
+    "periodEnd": { "regex": "^Period \\d{2} \\w{3} \\d{4} - (\\d{2} \\w{3} \\d{4})", "format": "dd MMM yyyy" },
+    "countDebit": { "regex": "^No of Debit (\\d+)" },
+    "countCredit": { "regex": "^No of Credit (\\d+)" },
+    "totalDebit": { "regex": "^Total Amount Debited ([\\d,.]+)" },
+    "totalCredit": { "regex": "^Total Amount Credited ([\\d,.]+)" },
+    "openingBalance": { "regex": "^Opening Balance (-?[\\d,.]+)" },
+    "closingBalance": { "regex": "^Closing Balance (-?[\\d,.]+)" }
+  },
+  "fixtures": ["bankdki-rekening-koran-001"]
+}
