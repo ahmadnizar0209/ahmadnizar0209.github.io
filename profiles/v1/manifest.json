@@ -18,9 +18,9 @@
     {
       "id" : "id.bjb.account_activity",
       "minEngine" : 4,
-      "path" : "p/id.bjb.account_activity.v1.json",
-      "sha256" : "d2eb6c0b5cf27a751d24467a9f4e1a8b008a252b5a40507a6afc0fad047e3ae0",
-      "version" : 1
+      "path" : "p/id.bjb.account_activity.v2.json",
+      "sha256" : "da7ac64415830142d5536f66e454edf480b4b735bed2eca18b13a17f5eed5e56",
+      "version" : 2
     },
     {
       "id" : "id.bsi.mutasi_rekening",
@@ -65,7 +65,7 @@
       "version" : 1
     }
   ],
-  "published" : "2026-11-28T23:41:58Z",
+  "published" : "2026-11-29T00:38:04Z",
   "schema" : 1,
-  "sequence" : 10
+  "sequence" : 11
 }
