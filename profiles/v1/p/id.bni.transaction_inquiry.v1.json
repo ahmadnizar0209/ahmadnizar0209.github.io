@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "id.bni.transaction_inquiry",
+  "version": 1,
+  "minEngine": 1,
+  "bank": "PT Bank Negara Indonesia (Persero) Tbk",
+  "displayName": { "id": "BNI Transaction Inquiry", "en": "BNI Transaction Inquiry" },
+  "layoutName": { "id": "Transaction Inquiry", "en": "Transaction Inquiry" },
+  "group": "state",
+  "detect": {
+    "all": ["TRANSACTION INQUIRY", "No. Post Date Branch Journal No. Description Amount Db/Cr Balance"],
+    "any": ["Beginning Balance :"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "top",
+  "table": {
+    "start": "^No\\. Post Date Branch Journal No\\.",
+    "end": []
+  },
+  "columns": {
+    "date": { "x": [55, 140], "format": "dd/MM/yyyy" },
+    "time": { "x": [55, 140], "line": "next" },
+    "type": { "x": [140, 236] },
+    "reference": { "x": [236, 305] },
+    "desc": { "x": [305, 595] },
+    "amount": { "x": [595, 680] },
+    "flag": { "x": [680, 725], "map": { "D": "debit", "C": "credit" } },
+    "balance": { "x": [725, 830] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^Account\\s*:\\s*(\\d+)" },
+    "accountOwner": { "regex": "^Account\\s*:\\s*\\d+\\s*/\\s*(.+?)\\s*\\(?$" },
+    "periodStart": { "regex": "^Period\\s*:\\s*(\\d{2}-\\w{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "periodEnd": { "regex": "^Period\\s*:\\s*\\d{2}-\\w{3}-\\d{4}\\s*-\\s*(\\d{2}-\\w{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "openingBalance": { "regex": "^Beginning Balance\\s*:\\s*([\\d,.]+)" },
+    "totalDebit": { "regex": "^Total Debit\\s*:\\s*([\\d,.]+)" },
+    "totalCredit": { "regex": "^Total Credit\\s*:\\s*([\\d,.]+)" }
+  },
+  "fixtures": ["bni-transaction-inquiry-001"]
+}
