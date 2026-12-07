@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "id.megasyariah.account_statement",
+  "version": 1,
+  "minEngine": 1,
+  "bank": "PT Bank Mega Syariah",
+  "displayName": { "id": "Mega Syariah", "en": "Mega Syariah" },
+  "layoutName": { "id": "Rekening Koran (CMS)", "en": "Account Statement (CMS)" },
+  "group": "sharia",
+  "detect": {
+    "all": ["Account Statement", "Begining Balance", "No. Post Date Remarks Amount Balance", "BANK MEGA SYARIAH"],
+    "any": ["CASH MANAGEMENT SYSTEM BANK MEGA SYARIAH"]
+  },
+  "numberStyle": "en",
+  "rowAlign": "top",
+  "table": {
+    "start": "^No\\.\\s+Post Date\\s+Remarks",
+    "end": ["^Bukti perintah nasabah", "^Bila terdapat perbedaan"]
+  },
+  "ignore": ["^Type$", "^Transaction$"],
+  "columns": {
+    "date": { "x": [55, 110], "format": "dd/MM/yyyy" },
+    "desc": { "x": [110, 285] },
+    "flag": { "x": [285, 330], "map": { "D": "debit", "C": "credit" } },
+    "amount": { "x": [330, 445] },
+    "balance": { "x": [445, 560] }
+  },
+  "header": {
+    "accountNumber": { "regex": "^Account No\\s*:\\s*(\\d+)" },
+    "accountOwner": { "regex": "^Account Name\\s*:\\s*(.+?)\\s+Total Credit\\s*:" },
+    "currency": { "regex": "Ccy\\s*:\\s*([A-Z]{3})" },
+    "periodStart": { "regex": "^Start Date\\s*:\\s*(\\d{2}-[A-Za-z]{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "periodEnd": { "regex": "^End Date\\s*:\\s*(\\d{2}-[A-Za-z]{3}-\\d{4})", "format": "dd-MMM-yyyy" },
+    "openingBalance": { "regex": "^Begining Balance\\s*:\\s*(-?[\\d,.]+)" },
+    "closingBalance": { "regex": "^Ending Balance\\s*:\\s*(-?[\\d,.]+)" },
+    "totalDebit": { "regex": "Total Debit\\s*:\\s*([\\d,.]+)" },
+    "totalCredit": { "regex": "Total Credit\\s*:\\s*([\\d,.]+)" }
+  },
+  "fixtures": ["megasyariah-001"]
+}

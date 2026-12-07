@@ -70,9 +70,16 @@
       "path" : "p/id.maybank.transaction_inquiry.v1.json",
       "sha256" : "8a5621ba3419160e0f516182989bd375401b8950aff1143143e5f40ce8b31d2a",
       "version" : 1
+    },
+    {
+      "id" : "id.megasyariah.account_statement",
+      "minEngine" : 1,
+      "path" : "p/id.megasyariah.account_statement.v1.json",
+      "sha256" : "4d489c3a0805a07abb765422937de8949702714f4f68c8b9bef2bcc9ab8a6990",
+      "version" : 1
     }
   ],
-  "published" : "2026-12-06T00:28:10Z",
+  "published" : "2026-12-07T08:58:58Z",
   "schema" : 1,
-  "sequence" : 12
+  "sequence" : 13
 }
